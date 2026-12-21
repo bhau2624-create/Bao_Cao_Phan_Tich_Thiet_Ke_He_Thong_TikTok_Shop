@@ -1,0 +1,210 @@
+IF DB_ID(N'QLBanHang_ChamCong_TH4') IS NULL
+    CREATE DATABASE QLBanHang_ChamCong_TH4;
+GO
+
+USE QLBanHang_ChamCong_TH4;
+GO
+
+SET XACT_ABORT ON;
+GO
+
+-- 1. Bảng đăng ký giờ làm (nếu chưa có)
+IF OBJECT_ID(N'dbo.DangKyGioLam', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.DangKyGioLam
+    (
+        MaDangKy   INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+        MaNV       VARCHAR(20) NOT NULL REFERENCES dbo.NhanVien(MaNV),
+        NgayDangKy DATE NOT NULL,
+        MaCa       VARCHAR(20) NOT NULL REFERENCES dbo.CaLamViec(MaCa),
+        GioBatDau  TIME NOT NULL,
+        GioKetThuc TIME NOT NULL,
+        HeSoTangCa DECIMAL(4,2) NOT NULL DEFAULT 1.0,
+        LyDo       NVARCHAR(255) NULL,
+        TrangThai  NVARCHAR(30) NOT NULL DEFAULT N'Chờ duyệt',
+        NgayTao    DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
+        CONSTRAINT CK_DangKyGioLam_HeSo CHECK (HeSoTangCa > 0),
+        CONSTRAINT CK_DangKyGioLam_TrangThai CHECK (TrangThai IN (N'Chờ duyệt', N'Đã duyệt', N'Từ chối', N'Đã hủy'))
+    );
+END
+GO
+
+-- 2. Đồng bộ cột tương thích cho PhanCa_ChamCong (phục vụ form phân ca/chấm công)
+IF COL_LENGTH(N'dbo.PhanCa_ChamCong', N'GioVao') IS NULL
+    ALTER TABLE dbo.PhanCa_ChamCong ADD GioVao DATETIME2 NULL;
+IF COL_LENGTH(N'dbo.PhanCa_ChamCong', N'GioRa') IS NULL
+    ALTER TABLE dbo.PhanCa_ChamCong ADD GioRa DATETIME2 NULL;
+IF COL_LENGTH(N'dbo.PhanCa_ChamCong', N'NguonNhap') IS NULL
+    ALTER TABLE dbo.PhanCa_ChamCong ADD NguonNhap NVARCHAR(30) NULL;
+IF COL_LENGTH(N'dbo.PhanCa_ChamCong', N'TrangThai') IS NULL
+    ALTER TABLE dbo.PhanCa_ChamCong ADD TrangThai NVARCHAR(30) NULL;
+GO
+
+-- 3. Các bảng bán hàng, kho và chốt ca
+IF OBJECT_ID(N'dbo.KhachHang', N'U') IS NULL
+CREATE TABLE dbo.KhachHang
+(
+    MaKH      VARCHAR(20) NOT NULL PRIMARY KEY,
+    TenKH     NVARCHAR(100) NOT NULL,
+    SDT       VARCHAR(15) NOT NULL UNIQUE,
+    DiaChi    NVARCHAR(255) NULL,
+    SoDonHoan INT NOT NULL DEFAULT 0,
+    GhiChu    NVARCHAR(255) NULL,
+    CONSTRAINT CK_KhachHang_SoDonHoan CHECK (SoDonHoan >= 0)
+);
+
+IF OBJECT_ID(N'dbo.NhaCungCap', N'U') IS NULL
+CREATE TABLE dbo.NhaCungCap
+(
+    MaNCC  VARCHAR(20) NOT NULL PRIMARY KEY,
+    TenNCC NVARCHAR(150) NOT NULL,
+    SDT    VARCHAR(15) NOT NULL,
+    DiaChi NVARCHAR(255) NULL,
+    CongNo DECIMAL(18,0) NOT NULL DEFAULT 0,
+    CONSTRAINT CK_NCC_CongNo CHECK (CongNo >= 0)
+);
+
+IF OBJECT_ID(N'dbo.DanhMuc', N'U') IS NULL
+CREATE TABLE dbo.DanhMuc
+(
+    MaDM VARCHAR(15) NOT NULL PRIMARY KEY,
+    TenDM NVARCHAR(100) NOT NULL,
+    MoTa NVARCHAR(255) NULL
+);
+
+IF OBJECT_ID(N'dbo.SanPham', N'U') IS NULL
+CREATE TABLE dbo.SanPham
+(
+    MaSP            VARCHAR(20) NOT NULL PRIMARY KEY,
+    MaVach          VARCHAR(50) NULL UNIQUE,
+    TenSP           NVARCHAR(150) NOT NULL,
+    MaDM            VARCHAR(15) NOT NULL REFERENCES dbo.DanhMuc(MaDM),
+    DonViTinh       NVARCHAR(20) NOT NULL,
+    GiaNhap         DECIMAL(18,0) NOT NULL,
+    GiaBan          DECIMAL(18,0) NOT NULL,
+    SoLuongTon      INT NOT NULL,
+    DinhMucToiThieu INT NOT NULL DEFAULT 10,
+    TrangThai       BIT NOT NULL DEFAULT 1,
+    CONSTRAINT CK_SanPham_GiaNhap CHECK (GiaNhap >= 0),
+    CONSTRAINT CK_SanPham_GiaBan CHECK (GiaBan >= 0),
+    CONSTRAINT CK_SanPham_SoLuongTon CHECK (SoLuongTon >= 0),
+    CONSTRAINT CK_SanPham_DinhMuc CHECK (DinhMucToiThieu >= 0)
+);
+
+IF OBJECT_ID(N'dbo.DonHang', N'U') IS NULL
+CREATE TABLE dbo.DonHang
+(
+    MaDH          VARCHAR(20) NOT NULL PRIMARY KEY,
+    MaVanDon      VARCHAR(50) NULL UNIQUE,
+    NgayLap       DATETIME NOT NULL DEFAULT GETDATE(),
+    KenhBan       NVARCHAR(30) NOT NULL,
+    MaNV          VARCHAR(20) NOT NULL REFERENCES dbo.NhanVien(MaNV),
+    MaKH          VARCHAR(20) NOT NULL REFERENCES dbo.KhachHang(MaKH),
+    TongTienHang  DECIMAL(18,0) NOT NULL DEFAULT 0,
+    GiamGia       DECIMAL(18,0) NOT NULL DEFAULT 0,
+    PhiSan        DECIMAL(18,0) NOT NULL DEFAULT 0,
+    TongThanhToan DECIMAL(18,0) NOT NULL DEFAULT 0,
+    HinhThucTT    NVARCHAR(30) NOT NULL,
+    TrangThai     NVARCHAR(30) NOT NULL,
+    CONSTRAINT CK_DonHang_Tien CHECK (TongTienHang >= 0 AND GiamGia >= 0 AND PhiSan >= 0 AND TongThanhToan >= 0),
+    CONSTRAINT CK_DonHang_ThanhToan CHECK (HinhThucTT IN (N'COD', N'Online')),
+    CONSTRAINT CK_DonHang_TrangThai CHECK (TrangThai IN (N'Chờ xác nhận', N'Đang giao', N'Hoàn thành', N'Đã hủy', N'Hoàn hàng'))
+);
+
+IF OBJECT_ID(N'dbo.ChiTietDonHang', N'U') IS NULL
+CREATE TABLE dbo.ChiTietDonHang
+(
+    MaDH      VARCHAR(20) NOT NULL REFERENCES dbo.DonHang(MaDH),
+    MaSP      VARCHAR(20) NOT NULL REFERENCES dbo.SanPham(MaSP),
+    SoLuong   INT NOT NULL,
+    DonGiaBan DECIMAL(18,0) NOT NULL,
+    ThanhTien DECIMAL(18,0) NOT NULL,
+    CONSTRAINT PK_ChiTietDonHang PRIMARY KEY (MaDH, MaSP),
+    CONSTRAINT CK_CTDH_SoLuong CHECK (SoLuong > 0),
+    CONSTRAINT CK_CTDH_DonGia CHECK (DonGiaBan >= 0),
+    CONSTRAINT CK_CTDH_ThanhTien CHECK (ThanhTien >= 0)
+);
+
+IF OBJECT_ID(N'dbo.PhieuNhap', N'U') IS NULL
+CREATE TABLE dbo.PhieuNhap
+(
+    MaPN         VARCHAR(20) NOT NULL PRIMARY KEY,
+    NgayNhap     DATETIME NOT NULL DEFAULT GETDATE(),
+    MaNV         VARCHAR(20) NOT NULL REFERENCES dbo.NhanVien(MaNV),
+    MaNCC        VARCHAR(20) NOT NULL REFERENCES dbo.NhaCungCap(MaNCC),
+    TongTienNhap DECIMAL(18,0) NOT NULL DEFAULT 0,
+    DaThanhToan  DECIMAL(18,0) NOT NULL DEFAULT 0,
+    ConNo        DECIMAL(18,0) NOT NULL DEFAULT 0,
+    GhiChu       NVARCHAR(255) NULL,
+    CONSTRAINT CK_PhieuNhap_Tien CHECK (TongTienNhap >= 0 AND DaThanhToan >= 0 AND ConNo >= 0)
+);
+
+IF OBJECT_ID(N'dbo.ChiTietPhieuNhap', N'U') IS NULL
+CREATE TABLE dbo.ChiTietPhieuNhap
+(
+    MaPN        VARCHAR(20) NOT NULL REFERENCES dbo.PhieuNhap(MaPN),
+    MaSP        VARCHAR(20) NOT NULL REFERENCES dbo.SanPham(MaSP),
+    SoLuongNhap INT NOT NULL,
+    DonGiaNhap  DECIMAL(18,0) NOT NULL,
+    ThanhTien   DECIMAL(18,0) NOT NULL,
+    CONSTRAINT PK_ChiTietPhieuNhap PRIMARY KEY (MaPN, MaSP),
+    CONSTRAINT CK_CTPN_SoLuong CHECK (SoLuongNhap > 0),
+    CONSTRAINT CK_CTPN_DonGia CHECK (DonGiaNhap >= 0),
+    CONSTRAINT CK_CTPN_ThanhTien CHECK (ThanhTien >= 0)
+);
+
+IF OBJECT_ID(N'dbo.PhieuChotCa', N'U') IS NULL
+CREATE TABLE dbo.PhieuChotCa
+(
+    MaChotCa        VARCHAR(20) NOT NULL PRIMARY KEY,
+    NgayChot        DATETIME NOT NULL DEFAULT GETDATE(),
+    MaCa            VARCHAR(20) NOT NULL REFERENCES dbo.CaLamViec(MaCa),
+    MaNVGiao        VARCHAR(20) NOT NULL REFERENCES dbo.NhanVien(MaNV),
+    TenNVNhan       NVARCHAR(100) NOT NULL,
+    TongDonNhan     INT NOT NULL DEFAULT 0,
+    TongDonGiao     INT NOT NULL DEFAULT 0,
+    TongDonHuy      INT NOT NULL DEFAULT 0,
+    QuyDauCa        DECIMAL(18,0) NOT NULL DEFAULT 0,
+    ThuTienMat      DECIMAL(18,0) NOT NULL DEFAULT 0,
+    ChiTaiQuay      DECIMAL(18,0) NOT NULL DEFAULT 0,
+    TienMatLyThuyet DECIMAL(18,0) NOT NULL DEFAULT 0,
+    TienMatThucTe   DECIMAL(18,0) NOT NULL DEFAULT 0,
+    ChenhLech       DECIMAL(18,0) NOT NULL DEFAULT 0,
+    GhiChuChenhLech NVARCHAR(255) NULL,
+    CONSTRAINT CK_PhieuChotCa_SoDon CHECK (TongDonNhan >= 0 AND TongDonGiao >= 0 AND TongDonHuy >= 0),
+    CONSTRAINT CK_PhieuChotCa_Tien CHECK (QuyDauCa >= 0 AND ThuTienMat >= 0 AND ChiTaiQuay >= 0 AND TienMatThucTe >= 0)
+);
+GO
+
+-- 4. Đồng bộ dữ liệu từ QuanLyBanHangTikTokShop sang QLBanHang_ChamCong_TH4 (nếu DB nguồn tồn tại)
+IF DB_ID(N'QuanLyBanHangTikTokShop') IS NOT NULL
+BEGIN
+    MERGE dbo.NhanVien AS tgt
+    USING (
+        SELECT DISTINCT CAST(MaNV AS VARCHAR(20)) AS MaNV, CAST(HoTen AS NVARCHAR(100)) AS HoTen
+        FROM QuanLyBanHangTikTokShop.dbo.NhanVien
+    ) AS src ON tgt.MaNV = src.MaNV
+    WHEN MATCHED THEN UPDATE SET tgt.HoTen = src.HoTen
+    WHEN NOT MATCHED THEN INSERT (MaNV, HoTen) VALUES (src.MaNV, src.HoTen);
+
+    MERGE dbo.CaLamViec AS tgt
+    USING (
+        SELECT DISTINCT CAST(MaCa AS VARCHAR(20)) AS MaCa, CAST(TenCa AS NVARCHAR(100)) AS TenCa,
+               CAST(GioBatDau AS TIME) AS GioBatDau, CAST(GioKetThuc AS TIME) AS GioKetThuc
+        FROM QuanLyBanHangTikTokShop.dbo.CaLamViec
+    ) AS src ON tgt.MaCa = src.MaCa
+    WHEN MATCHED THEN UPDATE SET tgt.TenCa = src.TenCa, tgt.GioBatDau = src.GioBatDau, tgt.GioKetThuc = src.GioKetThuc
+    WHEN NOT MATCHED THEN INSERT (MaCa, TenCa, GioBatDau, GioKetThuc)
+    VALUES (src.MaCa, src.TenCa, src.GioBatDau, src.GioKetThuc);
+END
+GO
+
+-- 5. Kiểm tra danh sách bảng & số dòng
+SELECT t.name AS TableName, SUM(ps.row_count) AS SoDong
+FROM sys.tables AS t
+INNER JOIN sys.dm_db_partition_stats AS ps
+    ON ps.object_id = t.object_id AND ps.index_id IN (0, 1)
+WHERE t.schema_id = SCHEMA_ID('dbo')
+GROUP BY t.name
+ORDER BY t.name;
+GO

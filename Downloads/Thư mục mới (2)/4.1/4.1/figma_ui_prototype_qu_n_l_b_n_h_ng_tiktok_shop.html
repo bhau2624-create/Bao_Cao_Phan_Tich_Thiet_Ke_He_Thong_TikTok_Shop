@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Figma UI Prototype — Quản lý Bán hàng TikTok Shop (Bai10 / TH4)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #0f172a;
+      --bg-panel: #1e293b;
+      --bg-dot: #334155;
+      --win-bg: #f1f5f9;
+      --win-border: #cbd5e1;
+      --grid-gray: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      background: var(--bg-canvas);
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .canvas-bg {
+      background-color: #0b1120;
+      background-image: radial-gradient(#1e293b 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+    }
+    .win-frame {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #94a3b8;
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .win-titlebar {
+      background: #f8fafc;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .win-tab {
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid #cbd5e1;
+      border-bottom: none;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .win-tab.active {
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    .win-tab:not(.active) {
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .dgv-wrap {
+      background: #94a3b8;
+      border: 1px solid #64748b;
+      border-radius: 4px;
+      overflow: auto;
+      min-height: 220px;
+    }
+    table.dgv {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 12px;
+    }
+    table.dgv th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 600;
+      text-align: left;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    table.dgv td {
+      padding: 5px 8px;
+      border: 1px solid #e2e8f0;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    table.dgv tr.selected td {
+      background: #2563eb !important;
+      color: #ffffff !important;
+    }
+    table.dgv tr.low-stock td {
+      background: #ffe4e6;
+      color: #881337;
+    }
+    .win-btn {
+      border: 1px solid #94a3b8;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+    .win-btn:hover { background: #e2e8f0; }
+    .win-btn:active { transform: scale(0.98); }
+    .win-input {
+      width: 100%;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .flow-node {
+      background: #1e293b;
+      border: 1.5px solid #475569;
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .flow-node:hover {
+      border-color: #38bdf8;
+      transform: translateY(-2px);
+    }
+    .flow-node.active {
+      border-color: #22d3ee;
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Figma-like Toolbar -->
+  <header class="bg-slate-900 border-b border-slate-700 px-3 py-2 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30">
+    <div class="flex items-center gap-2 flex-wrap">
+      <div class="flex items-center gap-1.5 pr-2 border-r border-slate-700">
+        <span class="w-6 h-6 rounded-md bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">FG</span>
+        <div class="leading-tight">
+          <div class="text-xs font-bold text-white">Bai10 / TH4 Prototype</div>
+          <div class="text-[10px] text-slate-400">WinForms Wireframe</div>
+        </div>
+      </div>
+
+      <!-- Frame Switcher -->
+      <div id="frameSwitcher" class="flex items-center gap-1 flex-wrap"></div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button id="btnToggleFlow" class="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-600 text-cyan-300 cursor-pointer">
+        Flow Map: OFF
+      </button>
+      <div class="flex items-center bg-slate-800 border border-slate-700 rounded-md overflow-hidden">
+        <button id="btnZoomOut" class="px-2 py-1 text-xs hover:bg-slate-700 cursor-pointer">−</button>
+        <span id="zoomLabel" class="px-2 py-1 text-xs font-mono text-slate-200">100%</span>
+        <button id="btnZoomIn" class="px-2 py-1 text-xs hover:bg-slate-700 cursor-pointer">+</button>
+        <button id="btnZoomReset" class="px-2 py-1 text-xs border-l border-slate-700 hover:bg-slate-700 cursor-pointer">Reset</button>
+      </div>
+      <button id="btnToggleInspector" class="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer">
+        Inspector
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col lg:flex-row min-h-0">
+    <!-- Canvas Area -->
+    <main class="flex-1 canvas-bg p-4 md:p-6 overflow-auto flex flex-col items-center justify-start gap-4">
+      <!-- Prototype Navigation Bar -->
+      <div class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-slate-700/80 rounded-lg px-3 py-2 text-xs">
+        <div class="flex items-center gap-2">
+          <button id="btnBackToMenu" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold cursor-pointer">
+            ← Back to Menu
+          </button>
+          <span id="activeFrameBadge" class="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 font-mono"></span>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap" id="excelQuickButtons"></div>
+      </div>
+
+      <!-- Flow Map View (Optional Toggle) -->
+      <section id="flowMapSection" class="hidden w-full max-w-6xl bg-slate-900/95 border border-slate-700 rounded-xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-white">Prototype Flow Map (FrmMenuChinh → 6 Modules)</h2>
+            <p class="text-xs text-slate-400">Click any frame card to jump directly into its interactive WinForms wireframe.</p>
+          </div>
+          <span class="text-[11px] font-mono text-emerald-400">Hide() → ShowDialog() → Show()</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3" id="flowMapGrid"></div>
+      </section>
+
+      <!-- Scaled WinForms Frame Container -->
+      <div id="zoomStage" class="origin-top transition-transform duration-150 w-full flex justify-center">
+        <div id="frameHost" class="w-full max-w-6xl"></div>
+      </div>
+    </main>
+
+    <!-- Right Inspector Panel -->
+    <aside id="inspectorPanel" class="w-full lg:w-80 bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-700 p-4 flex flex-col gap-4 shrink-0">
+      <div>
+        <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Inspector</div>
+        <h3 id="inspTitle" class="text-sm font-bold text-white mt-0.5">0. Menu Chính</h3>
+        <p id="inspForm" class="text-xs font-mono text-cyan-300">Bai10.Forms.FrmMenuChinh</p>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 rounded-lg p-3 space-y-2 text-xs">
+        <div class="font-semibold text-slate-200">SQL & Transaction</div>
+        <pre id="inspSql" class="text-[11px] font-mono text-emerald-300 whitespace-pre-wrap break-words bg-slate-950/70 p-2 rounded border border-slate-700/70"></pre>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 rounded-lg p-3 space-y-2 text-xs">
+        <div class="font-semibold text-slate-200">Excel Template (.xlsx)</div>
+        <div class="flex items-center justify-between gap-2">
+          <span id="inspExcelFile" class="font-mono text-amber-300 truncate"></span>
+          <button id="btnOpenExcelModal" class="px-2 py-1 rounded bg-amber-600 hover:bg-amber-500 text-white font-semibold shrink-0 cursor-pointer">
+            Preview
+          </button>
+        </div>
+        <p id="inspExcelDesc" class="text-slate-400 text-[11px]"></p>
+      </div>
+
+      <div class="bg-slate-800/80 border border-slate-700 rounded-lg p-3 space-y-1.5 text-xs">
+        <div class="font-semibold text-slate-200">Design Tokens</div>
+        <div class="flex items-center gap-2">
+          <span id="inspSwatch" class="w-5 h-5 rounded border border-white/20"></span>
+          <span id="inspHex" class="font-mono text-slate-300"></span>
+        </div>
+        <div id="inspBehavior" class="text-slate-400 text-[11px] leading-relaxed"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Excel Template Preview Modal -->
+  <div id="excelModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-600 rounded-xl w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 bg-slate-800 border-b border-slate-700 flex items-center justify-between">
+        <div>
+          <div id="modalExcelTitle" class="text-sm font-bold text-white"></div>
+          <div id="modalExcelSub" class="text-xs text-slate-400"></div>
+        </div>
+        <button id="btnCloseExcelModal" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs font-semibold text-white cursor-pointer">
+          Đóng (ESC)
+        </button>
+      </div>
+      <div class="p-4 overflow-auto flex-1">
+        <div class="overflow-auto border border-slate-700 rounded-lg">
+          <table id="modalExcelTable" class="w-full text-xs text-left border-collapse"></table>
+        </div>
+      </div>
+      <div class="px-4 py-3 bg-slate-800/80 border-t border-slate-700 flex items-center justify-between text-xs">
+        <span id="modalExcelHint" class="text-slate-300"></span>
+        <button id="btnSimulateImport" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer">
+          Giả lập Nạp & Thêm vào Grid
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastHost" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. Metadata & Mock Data (Faithful to user's WinForms screenshots)
+    // =========================================================================
+    const FRAMES = [
+      {
+        id: 'menu',
+        short: '0. Menu',
+        title: '0. Menu Chính',
+        form: 'Bai10.Forms.FrmMenuChinh (500×560)',
+        color: '#1E293B',
+        sql: '-- Entry point\nUSE QLBanHang_ChamCong_TH4;\n-- Opens child forms via MoForm()',
+        excelFile: 'All_Templates_TH4.xlsx',
+        excelDesc: 'Bộ 6 file mẫu Excel cho Phân ca, Đăng ký giờ làm, Sản phẩm, Đơn hàng, Phiếu nhập, Chốt ca.',
+        behavior: 'Header #1E293B, 6 nút chức năng cao 58px + Thoát. Bấm nút 1–6 sẽ ẩn Menu và mở form/tab tương ứng.'
+      },
+      {
+        id: 'phanca',
+        short: '1. Phân ca',
+        title: '1. Phân ca & Chấm công',
+        form: 'Bai10.Forms.FrmPhanCaChamCong',
+        color: '#0F766E',
+        sql: 'MERGE dbo.PhanCa_ChamCong AS t\nUSING (SELECT @NgayLamViec, @MaCa, @MaNV) AS s\nON t.NgayLamViec=s.NgayLamViec AND t.MaCa=s.MaCa AND t.MaNV=s.MaNV;',
+        excelFile: 'PhanCa_ChamCong_Mau_TH4.xlsx',
+        excelDesc: 'Cột: NgayLamViec, MaCa, MaNV, HoTen, GioVao, GioRa, NguonNhap, TrangThai, SoGioLam.',
+        behavior: 'Lọc khoảng ngày, + Thêm dòng, Nạp Excel, Thêm vào (MERGE), Xuất Excel, Chốt ca.'
+      },
+      {
+        id: 'dangky',
+        short: '2. Đăng ký',
+        title: '2. Đăng ký giờ làm',
+        form: 'Bai10.Forms.FrmDangKyGioLam',
+        color: '#1E40AF',
+        sql: 'INSERT INTO dbo.DangKyGioLam\n  (MaNV, NgayDangKy, MaCa, GioBatDau, GioKetThuc, HeSoTangCa, LyDo, TrangThai)\nVALUES (@MaNV, @Ngay, @MaCa, @GioBD, @GioKT, @HeSo, @LyDo, @TrangThai);',
+        excelFile: 'DangKyGioLam_Mau_TH4.xlsx',
+        excelDesc: 'Cột: MaNV, NgayDangKy, MaCa, GioBatDau, GioKetThuc, HeSoTangCa, LyDo, TrangThai.',
+        behavior: 'Duyệt / Từ chối trực tiếp trên các dòng đã chọn, hỗ trợ Nạp Excel & Xuất Excel.'
+      },
+      {
+        id: 'sanpham',
+        short: '3. Sản phẩm',
+        title: '3. Sản phẩm & Tồn kho',
+        form: 'Bai10.Forms.FrmSanPhamDonHang (Tab 0)',
+        color: '#0E7490',
+        sql: 'MERGE dbo.SanPham AS t\nUSING (SELECT @MaSP AS MaSP) AS s ON t.MaSP=s.MaSP\nWHEN MATCHED THEN UPDATE SET TenSP=@TenSP, GiaNhap=@GiaNhap, GiaBan=@GiaBan, SoLuongTon=@Ton;',
+        excelFile: 'SanPham_Mau_TH4.xlsx',
+        excelDesc: 'Cột: MaSP, TenSP, MaDM, DonViTinh, GiaNhap, GiaBan, SoLuongTon, DinhMucToiThieu.',
+        behavior: 'Tô đỏ nhạt (MistyRose) khi SoLuongTon <= DinhMucToiThieu. Nạp Excel → Thêm vào (Transaction).'
+      },
+      {
+        id: 'donhang',
+        short: '4. Đơn hàng',
+        title: '4. Đơn hàng TikTok Shop',
+        form: 'Bai10.Forms.FrmSanPhamDonHang (Tab 1)',
+        color: '#4F46E5',
+        sql: 'BEGIN TRANSACTION;\n  INSERT INTO dbo.DonHang ...;\n  INSERT INTO dbo.ChiTietDonHang ...;\n  UPDATE dbo.SanPham SET SoLuongTon = SoLuongTon - @SL;\nCOMMIT;',
+        excelFile: 'DonHang_Mau_TH4.xlsx',
+        excelDesc: 'Cột: MaDH, MaKH, MaNV, MaSP, SoLuong, HinhThucTT, TrangThai.',
+        behavior: 'Master-Detail DataGridView: chọn đơn ở bảng trên sẽ cập nhật Chi tiết đơn & Tổng thanh toán.'
+      },
+      {
+        id: 'nhapkho',
+        short: '5. Nhập kho',
+        title: '5. Phiếu nhập kho',
+        form: 'Bai10.Forms.FrmNhapKhoChotCa (Tab 0)',
+        color: '#B45309',
+        sql: 'BEGIN TRANSACTION;\n  INSERT INTO dbo.PhieuNhap ...;\n  INSERT INTO dbo.ChiTietPhieuNhap ...;\n  UPDATE dbo.SanPham SET SoLuongTon = SoLuongTon + @SL, GiaNhap = @Gia;\nCOMMIT;',
+        excelFile: 'PhieuNhap_Mau_TH4.xlsx',
+        excelDesc: 'Cột: MaPN, MaNCC, MaSP, SoLuongNhap, DonGiaNhap.',
+        behavior: 'Nạp & Thêm Excel cộng kho theo transaction, Xuất Excel, Tải lại.'
+      },
+      {
+        id: 'chotca',
+        short: '6. Chốt ca',
+        title: '6. Phiếu chốt ca',
+        form: 'Bai10.Forms.FrmNhapKhoChotCa (Tab 1)',
+        color: '#BE185D',
+        sql: 'INSERT INTO dbo.PhieuChotCa\n  (MaChotCa, NgayChot, MaCa, MaNVGiao, TenNVNhan, QuyDauCa, ThuTienMat, ChiTaiQuay, TienMatLyThuyet, TienMatThucTe, ChenhLech, GhiChuChenhLech)\nVALUES (...);',
+        excelFile: 'PhieuChotCa_Mau_TH4.xlsx',
+        excelDesc: 'Cột: MaChotCa, MaCa, MaNVGiao, TenNVNhan, QuyDauCa, ThuTienMat, ChiTaiQuay, TienMatThucTe.',
+        behavior: 'Tính live Lý thuyết = Quỹ + Thu - Chi và Chênh lệch = Thực tế - Lý thuyết.'
+      }
+    ];
+
+    const EXCEL_SAMPLES = {
+      'PhanCa_ChamCong_Mau_TH4.xlsx': {
+        headers: ['NgayLamViec', 'MaCa', 'MaNV', 'HoTen', 'GioVao', 'GioRa', 'NguonNhap', 'TrangThai'],
+        rows: [
+          ['2026-12-21', 'CA1', 'NV01', 'Bùi Văn Hậu', '07:30', '17:00', 'Excel', 'Hợp lệ'],
+          ['2026-12-21', 'CA2', 'NV02', 'Lại Quang A', '13:00', '21:30', 'Excel', 'Chờ đối soát']
+        ]
+      },
+      'DangKyGioLam_Mau_TH4.xlsx': {
+        headers: ['MaNV', 'NgayDangKy', 'MaCa', 'GioBatDau', 'GioKetThuc', 'HeSoTangCa', 'LyDo', 'TrangThai'],
+        rows: [
+          ['NV01', '2026-12-21', 'CA1', '17:30', '20:30', '1,50', 'Livestream TikTok', 'Chờ duyệt'],
+          ['NV02', '2026-12-21', 'CA1', '18:00', '21:00', '1,50', 'Đóng gói đơn', 'Đã duyệt']
+        ]
+      },
+      'SanPham_Mau_TH4.xlsx': {
+        headers: ['MaSP', 'TenSP', 'MaDM', 'DonViTinh', 'GiaNhap', 'GiaBan', 'SoLuongTon', 'DinhMucToiThieu'],
+        rows: [
+          ['SP005', 'Đèn livestream 26cm', 'DM002', 'Cái', '120000', '220000', '6', '10'],
+          ['SP006', 'Mic thu âm K9', 'DM002', 'Bộ', '180000', '350000', '25', '5']
+        ]
+      },
+      'DonHang_Mau_TH4.xlsx': {
+        headers: ['MaDH', 'MaKH', 'MaNV', 'MaSP', 'SoLuong', 'HinhThucTT', 'TrangThai'],
+        rows: [
+          ['DH12211299', 'KH001', 'NV001', 'SP001', '1', 'COD', 'Chờ xác nhận']
+        ]
+      },
+      'PhieuNhap_Mau_TH4.xlsx': {
+        headers: ['MaPN', 'MaNCC', 'MaSP', 'SoLuongNhap', 'DonGiaNhap'],
+        rows: [
+          ['PN12211299', 'NCC001', 'SP001', '15', '100000']
+        ]
+      },
+      'PhieuChotCa_Mau_TH4.xlsx': {
+        headers: ['MaChotCa', 'MaCa', 'MaNVGiao', 'TenNVNhan', 'QuyDauCa', 'ThuTienMat', 'ChiTaiQuay', 'TienMatThucTe'],
+        rows: [
+          ['CC12211299', 'CA01', 'NV001', 'Trần Văn Bình', '500000', '1500000', '200000', '1800000']
+        ]
+      }
+    };
+
+    const state = {
+      activeFrame: 'menu',
+      zoom: 100,
+      showFlow: false,
+      showInspector: true,
+      selectedPhanCa: 0,
+      selectedDangKy: 0,
+      selectedSP: 0,
+      selectedDH: 0,
+      phancaRows: [
+        { NgayLamViec: '21/12/2026', MaCa: 'CA1', MaNV: 'NV01', HoTen: 'Bùi Văn Hậu', GioVao: '21/12/2026 07:30', GioRa: '21/12/2026 17:00', NguonNhap: 'Form/Excel', TrangThai: 'Chờ đối soát', Loi: '' }
+      ],
+      dangkyRows: [
+        { MaDangKy: 12, MaNV: 'NV01', HoTen: 'Bùi Văn Hậu', NgayDangKy: '21/12/2026', MaCa: 'CA1', GioBatDau: '17:30:00', GioKetThuc: '20:30:00', HeSoTangCa: '1,50', LyDo: 'hello', TrangThai: 'Chờ duyệt' },
+        { MaDangKy: 10, MaNV: 'NV02', HoTen: 'Lại Quang A', NgayDangKy: '21/12/2026', MaCa: 'CA1', GioBatDau: '18:00:00', GioKetThuc: '21:00:00', HeSoTangCa: '1,50', LyDo: 'Đối soát đơn', TrangThai: 'Đã duyệt' },
+        { MaDangKy: 9,  MaNV: 'NV01', HoTen: 'Bùi Văn Hậu', NgayDangKy: '21/12/2026', MaCa: 'CA1', GioBatDau: '17:30:00', GioKetThuc: '20:30:00', HeSoTangCa: '1,50', LyDo: 'Đăng ký tăng ca', TrangThai: 'Chờ duyệt' }
+      ],
+      spRows: [
+        { MaSP: 'SP001', TenSP: 'Tai nghe Bluetooth', TenDM: 'Phụ kiện', DonViTinh: 'Cái', GiaNhap: 100000, GiaBan: 250000, SoLuongTon: 60, DinhMucToiThieu: 10, MaDM: 'DM002' },
+        { MaSP: 'SP002', TenSP: 'Cáp sạc Type-C', TenDM: 'Phụ kiện', DonViTinh: 'Sợi', GiaNhap: 30000, GiaBan: 60000, SoLuongTon: 100, DinhMucToiThieu: 20, MaDM: 'DM002' },
+        { MaSP: 'SP003', TenSP: 'Điện thoại Pro', TenDM: 'Điện thoại', DonViTinh: 'Cái', GiaNhap: 4000000, GiaBan: 5000000, SoLuongTon: 20, DinhMucToiThieu: 5, MaDM: 'DM001' },
+        { MaSP: 'SP004', TenSP: 'Ấm siêu tốc', TenDM: 'Đồ gia dụng', DonViTinh: 'Cái', GiaNhap: 180000, GiaBan: 280000, SoLuongTon: 4, DinhMucToiThieu: 5, MaDM: 'DM003' }
+      ],
+      dhRows: [
+        { MaDH: 'DH003', NgayLap: '03/12/2026', KenhBan: 'TikTok Shop', MaNV: 'NV002', MaKH: 'KH003', TenKH: 'Trần Minh C', TongTienHang: 280000, TongThanhToan: 280000, HinhThucTT: 'COD', TrangThai: 'Chờ xác nhận' },
+        { MaDH: 'DH002', NgayLap: '02/12/2026', KenhBan: 'TikTok Shop', MaNV: 'NV003', MaKH: 'KH002', TenKH: 'Nguyễn Thị B', TongTienHang: 500000, TongThanhToan: 480000, HinhThucTT: 'Online', TrangThai: 'Đang giao' },
+        { MaDH: 'DH001', NgayLap: '01/12/2026', KenhBan: 'TikTok Shop', MaNV: 'NV002', MaKH: 'KH001', TenKH: 'Phạm Văn A', TongTienHang: 310000, TongThanhToan: 300000, HinhThucTT: 'COD', TrangThai: 'Hoàn thành' }
+      ],
+      ctdhMap: {
+        DH003: [{ MaDH: 'DH003', MaSP: 'SP004', TenSP: 'Ấm siêu tốc', SoLuong: 1, DonGiaBan: 280000, ThanhTien: 280000 }],
+        DH002: [{ MaDH: 'DH002', MaSP: 'SP001', TenSP: 'Tai nghe Bluetooth', SoLuong: 2, DonGiaBan: 240000, ThanhTien: 480000 }],
+        DH001: [{ MaDH: 'DH001', MaSP: 'SP002', TenSP: 'Cáp sạc Type-C', SoLuong: 5, DonGiaBan: 60000, ThanhTien: 300000 }]
+      },
+      pnRows: [
+        { MaPN: 'PN12210950', NgayNhap: '21/12/2026 09:50', TenNCC: 'Công ty điện tử ABC', TongTienNhap: 1000000, DaThanhToan: 1000000, ConNo: 0, GhiChu: 'Nhập kho WinForms' },
+        { MaPN: 'PN003', NgayNhap: '03/12/2026', TenNCC: 'Nhà phân phối XYZ', TongTienNhap: 2000000, DaThanhToan: 1000000, ConNo: 1000000, GhiChu: 'Còn nợ nhà cung cấp' },
+        { MaPN: 'PN002', NgayNhap: '02/12/2026', TenNCC: 'Công ty thương mại', TongTienNhap: 1500000, DaThanhToan: 1500000, ConNo: 0, GhiChu: 'Đã thanh toán' },
+        { MaPN: 'PN001', NgayNhap: '01/12/2026', TenNCC: 'Công ty điện tử ABC', TongTienNhap: 1500000, DaThanhToan: 1000000, ConNo: 500000, GhiChu: 'Nhập hàng đợt 1' }
+      ],
+      ccRows: [
+        { MaChotCa: 'CC003', NgayChot: '03/12/2026', MaCa: 'CA03', MaNVGiao: 'NV003', TenNVNhan: 'Nguyễn Văn D', QuyDauCa: 300000, ThuTienMat: 15000000, ChiTaiQuay: 300000, TienMatLyThuyet: 15000000, TienMatThucTe: 15000000, ChenhLech: 0, GhiChuChenhLech: 'Khớp tiền' },
+        { MaChotCa: 'CC002', NgayChot: '02/12/2026', MaCa: 'CA02', MaNVGiao: 'NV002', TenNVNhan: 'Lê Thị E', QuyDauCa: 500000, ThuTienMat: 30000000, ChiTaiQuay: 600000, TienMatLyThuyet: 29900000, TienMatThucTe: 30000000, ChenhLech: 100000, GhiChuChenhLech: 'Thừa tiền' },
+        { MaChotCa: 'CC001', NgayChot: '01/12/2026', MaCa: 'CA01', MaNVGiao: 'NV001', TenNVNhan: 'Trần Văn Bình', QuyDauCa: 500000, ThuTienMat: 20000000, ChiTaiQuay: 500000, TienMatLyThuyet: 20000000, TienMatThucTe: 20000000, ChenhLech: 0, GhiChuChenhLech: 'Khớp tiền' }
+      ]
+    };
+
+    const fmtVnd = (n) => Number(n || 0).toLocaleString('vi-VN') + 'đ';
+
+    function toast(msg, type = 'info') {
+      const host = document.getElementById('toastHost');
+      const el = document.createElement('div');
+      const palette = {
+        info: 'bg-slate-800 border-cyan-500 text-cyan-200',
+        ok: 'bg-emerald-950 border-emerald-500 text-emerald-200',
+        warn: 'bg-amber-950 border-amber-500 text-amber-200'
+      };
+      el.className = `px-3.5 py-2.5 rounded-lg border text-xs font-medium shadow-xl ${palette[type] || palette.info}`;
+      el.textContent = msg;
+      host.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    // =========================================================================
+    // 2. Toolbar, Flow Map & Inspector Rendering
+    // =========================================================================
+    function renderChrome() {
+      const switcher = document.getElementById('frameSwitcher');
+      switcher.innerHTML = FRAMES.map(f => {
+        const isActive = f.id === state.activeFrame;
+        return `<button data-frame="${f.id}" class="px-2 py-1 rounded text-xs font-medium cursor-pointer transition ${
+          isActive ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+        }">${f.short}</button>`;
+      }).join('');
+      switcher.querySelectorAll('button').forEach(b => b.addEventListener('click', () => navigate(b.dataset.frame)));
+
+      const meta = FRAMES.find(f => f.id === state.activeFrame);
+      document.getElementById('activeFrameBadge').textContent = `${meta.title} • ${meta.form}`;
+
+      // Quick Excel buttons
+      const excelBtns = Object.keys(EXCEL_SAMPLES).map(file => {
+        const isCurrent = meta.excelFile === file;
+        return `<button data-excel="${file}" class="px-2 py-0.5 rounded text-[11px] font-mono cursor-pointer border ${
+          isCurrent ? 'bg-amber-600/30 border-amber-400 text-amber-200' : 'bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500'
+        }">${file.replace('_Mau_TH4.xlsx', '')}</button>`;
+      }).join('');
+      const quickHost = document.getElementById('excelQuickButtons');
+      quickHost.innerHTML = excelBtns;
+      quickHost.querySelectorAll('button').forEach(b => b.addEventListener('click', () => openExcelModal(b.dataset.excel)));
+
+      // Flow map cards
+      const flowGrid = document.getElementById('flowMapGrid');
+      flowGrid.innerHTML = FRAMES.map(f => `
+        <div data-flow="${f.id}" class="flow-node ${f.id === state.activeFrame ? 'active' : ''}">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-white">${f.title}</span>
+            <span class="w-3 h-3 rounded-full" style="background:${f.color}"></span>
+          </div>
+          <div class="text-[11px] font-mono text-slate-400 truncate">${f.form}</div>
+          <div class="text-[11px] text-amber-300/90 mt-1.5 truncate">📄 ${f.excelFile}</div>
+        </div>
+      `).join('');
+      flowGrid.querySelectorAll('[data-flow]').forEach(el => el.addEventListener('click', () => {
+        navigate(el.dataset.flow);
+        state.showFlow = false;
+        document.getElementById('flowMapSection').classList.add('hidden');
+        document.getElementById('btnToggleFlow').textContent = 'Flow Map: OFF';
+      }));
+
+      // Inspector
+      document.getElementById('inspTitle').textContent = meta.title;
+      document.getElementById('inspForm').textContent = meta.form;
+      document.getElementById('inspSql').textContent = meta.sql;
+      document.getElementById('inspExcelFile').textContent = meta.excelFile;
+      document.getElementById('inspExcelDesc').textContent = meta.excelDesc;
+      document.getElementById('inspSwatch').style.background = meta.color;
+      document.getElementById('inspHex').textContent = meta.color;
+      document.getElementById('inspBehavior').textContent = meta.behavior;
+    }
+
+    function navigate(frameId) {
+      state.activeFrame = frameId;
+      renderChrome();
+      renderFrame();
+    }
+
+    // =========================================================================
+    // 3. WinForms Screen Renderers
+    // =========================================================================
+    function renderFrame() {
+      const host = document.getElementById('frameHost');
+      switch (state.activeFrame) {
+        case 'menu': host.innerHTML = renderMenu(); bindMenu(); break;
+        case 'phanca': host.innerHTML = renderPhanCa(); bindPhanCa(); break;
+        case 'dangky': host.innerHTML = renderDangKy(); bindDangKy(); break;
+        case 'sanpham': host.innerHTML = renderSanPhamDonHang(0); bindSanPhamDonHang(0); break;
+        case 'donhang': host.innerHTML = renderSanPhamDonHang(1); bindSanPhamDonHang(1); break;
+        case 'nhapkho': host.innerHTML = renderNhapKhoChotCa(0); bindNhapKhoChotCa(0); break;
+        case 'chotca': host.innerHTML = renderNhapKhoChotCa(1); bindNhapKhoChotCa(1); break;
+      }
+    }
+
+    function renderMenu() {
+      const buttons = [
+        { target: 'phanca', label: '1. Phân ca & Chấm công', bg: '#0F766E' },
+        { target: 'dangky', label: '2. Đăng ký giờ làm', bg: '#1E40AF' },
+        { target: 'sanpham', label: '3. Sản phẩm & Tồn kho', bg: '#0E7490' },
+        { target: 'donhang', label: '4. Đơn hàng TikTok Shop', bg: '#4F46E5' },
+        { target: 'nhapkho', label: '5. Phiếu nhập kho', bg: '#B45309' },
+        { target: 'chotca', label: '6. Phiếu chốt ca', bg: '#BE185D' }
+      ];
+      return `
+        <div class="win-frame mx-auto" style="width: 500px; max-width: 100%;">
+          <div class="win-titlebar">
+            <span>Menu Chính - Quản Lý Bán Hàng TikTok Shop</span>
+            <span class="text-[11px] text-slate-400">500×560</span>
+          </div>
+          <div style="background:#1E293B; padding:22px 24px; color:#fff; font-weight:700; font-size:18px; letter-spacing:0.3px;">
+            QUẢN LÝ BÁN HÀNG TIKTOK SHOP
+          </div>
+          <div class="p-8 bg-slate-50 flex flex-col gap-3">
+            ${buttons.map(b => `
+              <button data-nav="${b.target}" class="w-full h-[54px] rounded text-white font-bold text-[15px] cursor-pointer transition hover:brightness-110 active:scale-[0.99]" style="background:${b.bg}">
+                ${b.label}
+              </button>
+            `).join('')}
+            <div class="pt-3 flex justify-center">
+              <button id="btnMenuExit" class="win-btn px-10 py-2 font-bold">Thoát</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindMenu() {
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => navigate(btn.dataset.nav));
+      });
+      document.getElementById('btnMenuExit')?.addEventListener('click', () => {
+        toast('FrmMenuChinh.Close() — Trong prototype, dùng thanh trên để mở lại frame.', 'info');
+      });
+    }
+
+    function renderPhanCa() {
+      const rowsHtml = state.phancaRows.map((r, i) => `
+        <tr data-idx="${i}" class="${i === state.selectedPhanCa ? 'selected' : ''}">
+          <td>${r.NgayLamViec}</td><td>${r.MaCa}</td><td>${r.MaNV}</td><td>${r.HoTen}</td>
+          <td>${r.GioVao}</td><td>${r.GioRa}</td><td>${r.NguonNhap}</td><td>${r.TrangThai}</td><td>${r.Loi}</td>
+        </tr>
+      `).join('');
+      return `
+        <div class="win-frame">
+          <div class="win-titlebar"><span>Phân ca & Chấm công (PhanCa_ChamCong)</span><span class="text-xs text-slate-400">FrmPhanCaChamCong</span></div>
+          <div class="grid grid-cols-1 md:grid-cols-12 min-h-[540px]">
+            <div class="md:col-span-4 bg-white p-4 border-r border-slate-200 space-y-3">
+              <div><label class="text-xs font-medium">Nhân viên (MaNV)</label><select id="pcNV" class="win-input mt-1"><option>NV01 - Bùi Văn Hậu</option><option>NV02 - Lại Quang A</option></select></div>
+              <div><label class="text-xs font-medium">Ngày làm việc</label><input id="pcNgay" class="win-input mt-1" value="21/12/2026" /></div>
+              <div><label class="text-xs font-medium">Ca làm việc (MaCa)</label><select id="pcCa" class="win-input mt-1"><option>CA1 - Ca sáng</option><option>CA2 - Ca chiều</option></select></div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="text-xs font-medium">Giờ vào</label><input id="pcVao" class="win-input mt-1" value="07:30:00" /></div>
+                <div><label class="text-xs font-medium">Giờ ra</label><input id="pcRa" class="win-input mt-1" value="17:00:00" /></div>
+              </div>
+              <div><label class="text-xs font-medium">Nguồn nhập</label><input id="pcNguon" class="win-input mt-1" value="Form/Excel" /></div>
+              <div><label class="text-xs font-medium">Trạng thái</label><select id="pcTT" class="win-input mt-1"><option>Chờ đối soát</option><option>Hợp lệ</option></select></div>
+              <button id="pcSave" class="w-full py-2.5 rounded text-white font-semibold text-sm cursor-pointer" style="background:#1E40AF">Lưu phân ca / chấm công</button>
+            </div>
+            <div class="md:col-span-8 bg-slate-100 p-3 flex flex-col gap-2.5">
+              <div class="flex flex-wrap items-center gap-1.5 bg-white p-2 rounded border border-slate-200 text-xs">
+                <span>Từ</span><input class="win-input w-28" value="14/12/2026" />
+                <span>Đến</span><input class="win-input w-28" value="28/12/2026" />
+                <button id="pcFilter" class="win-btn">Lọc</button>
+                <button id="pcAddRow" class="win-btn">+ Thêm dòng</button>
+                <button id="pcImport" class="win-btn">Nạp Excel</button>
+                <button id="pcMerge" class="win-btn">Thêm vào</button>
+                <button id="pcExport" class="win-btn">Xuất Excel</button>
+                <button id="pcCloseShift" class="win-btn">Chốt ca</button>
+              </div>
+              <div class="dgv-wrap flex-1">
+                <table class="dgv">
+                  <thead><tr><th>NgayLamViec</th><th>MaCa</th><th>MaNV</th><th>HoTen</th><th>GioVao</th><th>GioRa</th><th>NguonNhap</th><th>TrangThai</th><th>Loi</th></tr></thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindPhanCa() {
+      document.querySelectorAll('table.dgv tbody tr').forEach(tr => {
+        tr.addEventListener('click', () => { state.selectedPhanCa = Number(tr.dataset.idx); renderFrame(); });
+      });
+      document.getElementById('pcAddRow')?.addEventListener('click', () => {
+        const nvText = document.getElementById('pcNV').value;
+        const [maNV, hoTen] = nvText.split(' - ');
+        const maCa = document.getElementById('pcCa').value.split(' - ')[0];
+        const ngay = document.getElementById('pcNgay').value;
+        state.phancaRows.unshift({
+          NgayLamViec: ngay, MaCa: maCa, MaNV: maNV, HoTen: hoTen || 'Nhân viên',
+          GioVao: `${ngay} ${document.getElementById('pcVao').value}`,
+          GioRa: `${ngay} ${document.getElementById('pcRa').value}`,
+          NguonNhap: document.getElementById('pcNguon').value,
+          TrangThai: document.getElementById('pcTT').value, Loi: ''
+        });
+        state.selectedPhanCa = 0;
+        renderFrame();
+        toast('Đã thêm dòng phân ca vào grid.', 'ok');
+      });
+      document.getElementById('pcSave')?.addEventListener('click', () => toast('MERGE dbo.PhanCa_ChamCong thành công (mock).', 'ok'));
+      document.getElementById('pcMerge')?.addEventListener('click', () => toast('Đã đồng bộ grid vào SQL Server bằng MERGE.', 'ok'));
+      document.getElementById('pcImport')?.addEventListener('click', () => openExcelModal('PhanCa_ChamCong_Mau_TH4.xlsx'));
+      document.getElementById('pcExport')?.addEventListener('click', () => toast('Đã xuất PhanCa_ChamCong_Mau_TH4.xlsx.', 'ok'));
+      document.getElementById('pcCloseShift')?.addEventListener('click', () => navigate('chotca'));
+      document.getElementById('pcFilter')?.addEventListener('click', () => toast('Đã lọc phân ca 14/12/2026 – 28/12/2026.', 'info'));
+    }
+
+    function renderDangKy() {
+      const rowsHtml = state.dangkyRows.map((r, i) => `
+        <tr data-idx="${i}" class="${i === state.selectedDangKy ? 'selected' : ''}">
+          <td>${r.MaDangKy}</td><td>${r.MaNV}</td><td>${r.HoTen}</td><td>${r.NgayDangKy}</td>
+          <td>${r.MaCa}</td><td>${r.GioBatDau}</td><td>${r.GioKetThuc}</td><td>${r.HeSoTangCa}</td>
+          <td>${r.LyDo}</td><td>${r.TrangThai}</td>
+        </tr>
+      `).join('');
+      return `
+        <div class="win-frame">
+          <div class="win-titlebar"><span>Đăng ký giờ làm (DangKyGioLam)</span><span class="text-xs text-slate-400">FrmDangKyGioLam</span></div>
+          <div class="grid grid-cols-1 md:grid-cols-12 min-h-[540px]">
+            <div class="md:col-span-4 bg-white p-4 border-r border-slate-200 space-y-3">
+              <div><label class="text-xs font-medium">Nhân viên (MaNV)</label><select id="dkNV" class="win-input mt-1"><option>NV001 - Nguyễn Văn An</option><option>NV01 - Bùi Văn Hậu</option></select></div>
+              <div><label class="text-xs font-medium">Ngày đăng ký</label><input id="dkNgay" class="win-input mt-1" value="21/12/2026" /></div>
+              <div><label class="text-xs font-medium">Ca làm việc (MaCa)</label><select id="dkCa" class="win-input mt-1"><option>CA01 - Ca sáng</option><option>CA1 - Ca sáng</option></select></div>
+              <div><label class="text-xs font-medium">Giờ bắt đầu</label><input id="dkBD" class="win-input mt-1" value="17:30:00" /></div>
+              <div><label class="text-xs font-medium">Giờ kết thúc</label><input id="dkKT" class="win-input mt-1" value="20:30:00" /></div>
+              <div><label class="text-xs font-medium">Hệ số tăng ca</label><input id="dkHS" class="win-input mt-1" value="1,50" /></div>
+              <div><label class="text-xs font-medium">Lý do</label><input id="dkLyDo" class="win-input mt-1" placeholder="Nhập lý do..." /></div>
+              <button id="dkSave" class="w-full py-2.5 rounded text-white font-semibold text-sm cursor-pointer" style="background:#1E40AF">Lưu đăng ký</button>
+            </div>
+            <div class="md:col-span-8 bg-slate-100 p-3 flex flex-col gap-2.5">
+              <div class="flex flex-wrap items-center gap-1.5 bg-white p-2 rounded border border-slate-200 text-xs">
+                <span>Từ</span><input class="win-input w-28" value="14/12/2026" />
+                <span>Đến</span><input class="win-input w-28" value="28/12/2026" />
+                <button class="win-btn" onclick="toast('Đã lọc danh sách đăng ký.','info')">Lọc</button>
+                <button id="dkApprove" class="win-btn">Duyệt</button>
+                <button id="dkReject" class="win-btn">Từ chối</button>
+                <button id="dkImport" class="win-btn">Nạp Excel</button>
+                <button id="dkExport" class="win-btn">Xuất Excel</button>
+              </div>
+              <div class="dgv-wrap flex-1">
+                <table class="dgv">
+                  <thead><tr><th>MaDangKy</th><th>MaNV</th><th>HoTen</th><th>NgayDangKy</th><th>MaCa</th><th>GioBatDau</th><th>GioKetThuc</th><th>HeSoTangCa</th><th>LyDo</th><th>TrangThai</th></tr></thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindDangKy() {
+      document.querySelectorAll('table.dgv tbody tr').forEach(tr => {
+        tr.addEventListener('click', () => { state.selectedDangKy = Number(tr.dataset.idx); renderFrame(); });
+      });
+      document.getElementById('dkSave')?.addEventListener('click', () => {
+        const [maNV, hoTen] = document.getElementById('dkNV').value.split(' - ');
+        const nextId = Math.max(0, ...state.dangkyRows.map(x => x.MaDangKy)) + 1;
+        state.dangkyRows.unshift({
+          MaDangKy: nextId, MaNV: maNV, HoTen: hoTen,
+          NgayDangKy: document.getElementById('dkNgay').value,
+          MaCa: document.getElementById('dkCa').value.split(' - ')[0],
+          GioBatDau: document.getElementById('dkBD').value,
+          GioKetThuc: document.getElementById('dkKT').value,
+          HeSoTangCa: document.getElementById('dkHS').value,
+          LyDo: document.getElementById('dkLyDo').value || 'Tăng ca',
+          TrangThai: 'Chờ duyệt'
+        });
+        state.selectedDangKy = 0;
+        renderFrame();
+        toast(`Đã lưu phiếu đăng ký #${nextId}.`, 'ok');
+      });
+      document.getElementById('dkApprove')?.addEventListener('click', () => {
+        if (state.dangkyRows[state.selectedDangKy]) {
+          state.dangkyRows[state.selectedDangKy].TrangThai = 'Đã duyệt';
+          renderFrame();
+          toast('Đã duyệt phiếu đăng ký.', 'ok');
+        }
+      });
+      document.getElementById('dkReject')?.addEventListener('click', () => {
+        if (state.dangkyRows[state.selectedDangKy]) {
+          state.dangkyRows[state.selectedDangKy].TrangThai = 'Từ chối';
+          renderFrame();
+          toast('Đã từ chối phiếu đăng ký.', 'warn');
+        }
+      });
+      document.getElementById('dkImport')?.addEventListener('click', () => openExcelModal('DangKyGioLam_Mau_TH4.xlsx'));
+      document.getElementById('dkExport')?.addEventListener('click', () => toast('Đã xuất DangKyGioLam_Mau_TH4.xlsx.', 'ok'));
+    }
+
+    function renderSanPhamDonHang(initialTab) {
+      const sp = state.spRows[state.selectedSP] || state.spRows[0];
+      const spRowsHtml = state.spRows.map((r, i) => {
+        const low = r.SoLuongTon <= r.DinhMucToiThieu;
+        return `<tr data-idx="${i}" class="${i === state.selectedSP ? 'selected' : (low ? 'low-stock' : '')}">
+          <td>${r.MaSP}</td><td>${r.TenSP}</td><td>${r.TenDM}</td><td>${r.DonViTinh}</td>
+          <td>${r.GiaNhap}</td><td>${r.GiaBan}</td><td>${r.SoLuongTon}</td><td>${r.DinhMucToiThieu}</td><td>${r.MaDM}</td>
+        </tr>`;
+      }).join('');
+
+      const dh = state.dhRows[state.selectedDH] || state.dhRows[0];
+      const dhRowsHtml = state.dhRows.map((r, i) => `
+        <tr data-dh="${i}" class="${i === state.selectedDH ? 'selected' : ''}">
+          <td>${r.MaDH}</td><td>${r.NgayLap}</td><td>${r.KenhBan}</td><td>${r.MaNV}</td><td>${r.MaKH}</td>
+          <td>${r.TenKH}</td><td>${r.TongTienHang}</td><td>${r.TongThanhToan}</td><td>${r.HinhThucTT}</td><td>${r.TrangThai}</td>
+        </tr>
+      `).join('');
+      const details = state.ctdhMap[dh.MaDH] || [];
+      const ctHtml = details.map(c => `
+        <tr><td>${c.MaDH}</td><td>${c.MaSP}</td><td>${c.TenSP}</td><td>${c.SoLuong}</td><td>${c.DonGiaBan}</td><td>${c.ThanhTien}</td></tr>
+      `).join('');
+
+      return `
+        <div class="win-frame">
+          <div class="win-titlebar"><span>Sản phẩm & Đơn hàng - TikTok Shop</span><span class="text-xs text-slate-400">FrmSanPhamDonHang</span></div>
+          <div class="bg-slate-200 px-2 pt-2 flex gap-1">
+            <button data-tab="0" class="win-tab ${initialTab === 0 ? 'active' : ''}">3. Sản phẩm & Tồn kho</button>
+            <button data-tab="1" class="win-tab ${initialTab === 1 ? 'active' : ''}">4. Đơn hàng TikTok Shop</button>
+          </div>
+          ${initialTab === 0 ? `
+            <div class="grid grid-cols-1 md:grid-cols-12 min-h-[540px]">
+              <div class="md:col-span-4 bg-white p-4 border-r border-slate-200 space-y-3">
+                <div><label class="text-xs font-medium">Mã SP (MaSP)</label><input id="spMa" class="win-input mt-1" value="${sp.MaSP}" /></div>
+                <div><label class="text-xs font-medium">Tên sản phẩm</label><input id="spTen" class="win-input mt-1" value="${sp.TenSP}" /></div>
+                <div><label class="text-xs font-medium">Danh mục</label><select id="spDM" class="win-input mt-1"><option value="DM002">DM002 - Phụ kiện</option><option value="DM001">DM001 - Điện thoại</option><option value="DM003">DM003 - Đồ gia dụng</option></select></div>
+                <div><label class="text-xs font-medium">Giá nhập</label><input id="spNhap" type="number" class="win-input mt-1" value="${sp.GiaNhap}" /></div>
+                <div><label class="text-xs font-medium">Giá bán</label><input id="spBan" type="number" class="win-input mt-1" value="${sp.GiaBan}" /></div>
+                <div><label class="text-xs font-medium">Số lượng tồn</label><input id="spTon" type="number" class="win-input mt-1" value="${sp.SoLuongTon}" /></div>
+                <button id="spSave" class="w-full py-2.5 rounded text-white font-semibold text-sm cursor-pointer" style="background:#0F766E">Lưu / Cập nhật SP</button>
+              </div>
+              <div class="md:col-span-8 bg-slate-100 p-3 flex flex-col gap-2.5">
+                <div class="flex flex-wrap items-center gap-1.5 bg-white p-2 rounded border border-slate-200">
+                  <button id="spImport" class="win-btn">Nạp Excel</button>
+                  <button id="spMerge" class="win-btn">Thêm vào</button>
+                  <button id="spExport" class="win-btn">Xuất Excel</button>
+                  <button id="spReload" class="win-btn">Tải lại</button>
+                  <span class="text-[11px] text-rose-700 ml-auto">● Đỏ nhạt: Tồn ≤ Định mức</span>
+                </div>
+                <div class="dgv-wrap flex-1">
+                  <table class="dgv">
+                    <thead><tr><th>MaSP</th><th>TenSP</th><th>TenDM</th><th>DonViTinh</th><th>GiaNhap</th><th>GiaBan</th><th>SoLuongTon</th><th>DinhMucToiThieu</th><th>MaDM</th></tr></thead>
+                    <tbody>${spRowsHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-12 min-h-[540px]">
+              <div class="md:col-span-4 bg-white p-4 border-r border-slate-200 space-y-2.5">
+                <div><label class="text-xs font-medium">Mã đơn (MaDH)</label><input id="dhMa" class="win-input mt-1" value="DH12211225" /></div>
+                <div><label class="text-xs font-medium">Khách hàng</label><select id="dhKH" class="win-input mt-1"><option>KH001 - Phạm Văn Nam</option><option>KH002 - Nguyễn Thị B</option></select></div>
+                <div><label class="text-xs font-medium">Nhân viên xử lý</label><select class="win-input mt-1"><option>NV001 - Nguyễn Văn An</option></select></div>
+                <div><label class="text-xs font-medium">Hình thức TT</label><select id="dhTT" class="win-input mt-1"><option>COD</option><option>Online</option></select></div>
+                <div><label class="text-xs font-medium">Trạng thái</label><select id="dhTrangThai" class="win-input mt-1"><option>Chờ xác nhận</option><option>Đang giao</option><option>Hoàn thành</option></select></div>
+                <div><label class="text-xs font-medium">Sản phẩm thêm vào đơn</label><select id="dhSP" class="win-input mt-1">${state.spRows.map(x => `<option value="${x.MaSP}">${x.MaSP} - ${x.TenSP} (${x.GiaBan})</option>`).join('')}</select></div>
+                <div><label class="text-xs font-medium">Số lượng</label><input id="dhSL" type="number" min="1" class="win-input mt-1" value="1" /></div>
+                <button id="dhCreate" class="w-full py-2.5 rounded text-white font-semibold text-sm cursor-pointer" style="background:#1E40AF">Tạo đơn & Trừ tồn kho</button>
+              </div>
+              <div class="md:col-span-8 bg-slate-100 p-3 flex flex-col gap-2">
+                <div class="flex items-center gap-2 bg-white p-2 rounded border border-slate-200">
+                  <button id="dhExport" class="win-btn">Xuất Excel đơn</button>
+                  <button id="dhImport" class="win-btn">Nạp Excel đơn</button>
+                </div>
+                <div class="dgv-wrap h-52">
+                  <table class="dgv">
+                    <thead><tr><th>MaDH</th><th>NgayLap</th><th>KenhBan</th><th>MaNV</th><th>MaKH</th><th>TenKH</th><th>TongTienHang</th><th>TongThanhToan</th><th>HinhThucTT</th><th>TrangThai</th></tr></thead>
+                    <tbody>${dhRowsHtml}</tbody>
+                  </table>
+                </div>
+                <div class="bg-slate-200 px-2.5 py-1.5 rounded text-xs font-bold text-slate-800">
+                  Chi tiết đơn ${dh.MaDH} | Tổng thanh toán: ${fmtVnd(dh.TongThanhToan)}
+                </div>
+                <div class="dgv-wrap h-36">
+                  <table class="dgv">
+                    <thead><tr><th>MaDH</th><th>MaSP</th><th>TenSP</th><th>SoLuong</th><th>DonGiaBan</th><th>ThanhTien</th></tr></thead>
+                    <tbody>${ctHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function bindSanPhamDonHang(initialTab) {
+      document.querySelectorAll('.win-tab[data-tab]').forEach(t => {
+        t.addEventListener('click', () => navigate(t.dataset.tab === '0' ? 'sanpham' : 'donhang'));
+      });
+      if (initialTab === 0) {
+        document.querySelectorAll('table.dgv tbody tr').forEach(tr => {
+          tr.addEventListener('click', () => { state.selectedSP = Number(tr.dataset.idx); renderFrame(); });
+        });
+        document.getElementById('spSave')?.addEventListener('click', () => {
+          const ma = document.getElementById('spMa').value.trim();
+          const ten = document.getElementById('spTen').value.trim();
+          const dm = document.getElementById('spDM').value;
+          const dmName = { DM001: 'Điện thoại', DM002: 'Phụ kiện', DM003: 'Đồ gia dụng' }[dm] || 'Phụ kiện';
+          const entry = {
+            MaSP: ma, TenSP: ten, TenDM: dmName, DonViTinh: 'Cái',
+            GiaNhap: Number(document.getElementById('spNhap').value || 0),
+            GiaBan: Number(document.getElementById('spBan').value || 0),
+            SoLuongTon: Number(document.getElementById('spTon').value || 0),
+            DinhMucToiThieu: 10, MaDM: dm
+          };
+          const idx = state.spRows.findIndex(x => x.MaSP === ma);
+          if (idx >= 0) { state.spRows[idx] = entry; state.selectedSP = idx; }
+          else { state.spRows.unshift(entry); state.selectedSP = 0; }
+          renderFrame();
+          toast(`Đã lưu/cập nhật ${ma}.`, 'ok');
+        });
+        document.getElementById('spImport')?.addEventListener('click', () => openExcelModal('SanPham_Mau_TH4.xlsx'));
+        document.getElementById('spMerge')?.addEventListener('click', () => toast('MERGE dbo.SanPham hoàn tất trong SqlTransaction.', 'ok'));
+        document.getElementById('spExport')?.addEventListener('click', () => toast('Đã xuất SanPham_Mau_TH4.xlsx.', 'ok'));
+        document.getElementById('spReload')?.addEventListener('click', () => { renderFrame(); toast('Đã tải lại danh sách sản phẩm.', 'info'); });
+      } else {
+        document.querySelectorAll('table.dgv tbody tr[data-dh]').forEach(tr => {
+          tr.addEventListener('click', () => { state.selectedDH = Number(tr.dataset.dh); renderFrame(); });
+        });
+        document.getElementById('dhCreate')?.addEventListener('click', () => {
+          const maDH = document.getElementById('dhMa').value.trim();
+          const maSP = document.getElementById('dhSP').value;
+          const sl = Math.max(1, Number(document.getElementById('dhSL').value || 1));
+          const sp = state.spRows.find(x => x.MaSP === maSP);
+          if (!sp) return;
+          if (sp.SoLuongTon < sl) { toast(`Không đủ tồn kho cho ${maSP} (còn ${sp.SoLuongTon}).`, 'warn'); return; }
+          sp.SoLuongTon -= sl;
+          const thanhTien = sp.GiaBan * sl;
+          const khFull = document.getElementById('dhKH').value;
+          const [maKH, tenKH] = khFull.split(' - ');
+          state.dhRows.unshift({
+            MaDH: maDH, NgayLap: '21/12/2026', KenhBan: 'TikTok Shop', MaNV: 'NV001', MaKH: maKH, TenKH: tenKH,
+            TongTienHang: thanhTien, TongThanhToan: thanhTien,
+            HinhThucTT: document.getElementById('dhTT').value,
+            TrangThai: document.getElementById('dhTrangThai').value
+          });
+          state.ctdhMap[maDH] = [{ MaDH: maDH, MaSP: maSP, TenSP: sp.TenSP, SoLuong: sl, DonGiaBan: sp.GiaBan, ThanhTien: thanhTien }];
+          state.selectedDH = 0;
+          renderFrame();
+          toast(`Đã tạo ${maDH} và trừ ${sl} tồn kho ${maSP}.`, 'ok');
+        });
+        document.getElementById('dhExport')?.addEventListener('click', () => toast('Đã xuất DonHang_Mau_TH4.xlsx.', 'ok'));
+        document.getElementById('dhImport')?.addEventListener('click', () => openExcelModal('DonHang_Mau_TH4.xlsx'));
+      }
+    }
+
+    function renderNhapKhoChotCa(initialTab) {
+      const pnHtml = state.pnRows.map(r => `
+        <tr><td>${r.MaPN}</td><td>${r.NgayNhap}</td><td>${r.TenNCC}</td><td>${r.TongTienNhap}</td><td>${r.DaThanhToan}</td><td>${r.ConNo}</td><td>${r.GhiChu}</td></tr>
+      `).join('');
+      const ccHtml = state.ccRows.map(r => `
+        <tr>
+          <td>${r.MaChotCa}</td><td>${r.NgayChot}</td><td>${r.MaCa}</td><td>${r.MaNVGiao}</td><td>${r.TenNVNhan}</td>
+          <td>${r.QuyDauCa}</td><td>${r.ThuTienMat}</td><td>${r.ChiTaiQuay}</td><td>${r.TienMatLyThuyet}</td>
+          <td>${r.TienMatThucTe}</td><td>${r.ChenhLech}</td><td>${r.GhiChuChenhLech}</td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="win-frame">
+          <div class="win-titlebar"><span>Nhập kho & Chốt ca - TikTok Shop</span><span class="text-xs text-slate-400">FrmNhapKhoChotCa</span></div>
+          <div class="bg-slate-200 px-2 pt-2 flex gap-1">
+            <button data-tab="0" class="win-tab ${initialTab === 0 ? 'active' : ''}">5. Phiếu nhập kho</button>
+            <button data-tab="1" class="win-tab ${initialTab === 1 ? 'active' : ''}">6. Phiếu chốt ca</button>
+          </div>
+          ${initialTab === 0 ? `
+            <div class="grid grid-cols-1 md:grid-cols-12 min-h-[540px]">
+              <div class="md:col-span-4 bg-white p-4 border-r border-slate-200 space-y-3">
+                <div><label class="text-xs font-medium">Mã phiếu nhập</label><input id="pnMa" class="win-input mt-1" value="PN12211221" /></div>
+                <div><label class="text-xs font-medium">Nhà cung cấp</label><select id="pnNCC" class="win-input mt-1"><option>NCC001 - Công ty điện tử ABC</option></select></div>
+                <div><label class="text-xs font-medium">Sản phẩm nhập</label><select id="pnSP" class="win-input mt-1">${state.spRows.map(x => `<option value="${x.MaSP}">${x.MaSP} - ${x.TenSP}</option>`).join('')}</select></div>
+                <div><label class="text-xs font-medium">Số lượng nhập</label><input id="pnSL" type="number" class="win-input mt-1" value="10" /></div>
+                <div><label class="text-xs font-medium">Đơn giá nhập</label><input id="pnGia" type="number" class="win-input mt-1" value="100000" /></div>
+                <button id="pnSave" class="w-full py-2.5 rounded text-white font-semibold text-sm cursor-pointer" style="background:#0F766E">Lưu phiếu nhập & Cộng kho</button>
+              </div>
+              <div class="md:col-span-8 bg-slate-100 p-3 flex flex-col gap-2.5">
+                <div class="flex flex-wrap items-center gap-1.5 bg-white p-2 rounded border border-slate-200">
+                  <button id="pnImport" class="win-btn">Nạp & Thêm Excel</button>
+                  <button id="pnExport" class="win-btn">Xuất Excel</button>
+                  <button id="pnReload" class="win-btn">Tải lại</button>
+                </div>
+                <div class="dgv-wrap flex-1">
+                  <table class="dgv">
+                    <thead><tr><th>MaPN</th><th>NgayNhap</th><th>TenNCC</th><th>TongTienNhap</th><th>DaThanhToan</th><th>ConNo</th><th>GhiChu</th></tr></thead>
+                    <tbody>${pnHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-12 min-h-[540px]">
+              <div class="md:col-span-4 bg-white p-4 border-r border-slate-200 space-y-2.5">
+                <div><label class="text-xs font-medium">Mã chốt ca</label><input id="ccMa" class="win-input mt-1" value="CC12211221" /></div>
+                <div><label class="text-xs font-medium">Ca làm việc</label><select id="ccCa" class="win-input mt-1"><option>CA01 - Ca sáng</option><option>CA02 - Ca chiều</option><option>CA03 - Ca tối</option></select></div>
+                <div><label class="text-xs font-medium">Nhân viên giao</label><select id="ccNV" class="win-input mt-1"><option>NV001 - Nguyễn Văn An</option></select></div>
+                <div><label class="text-xs font-medium">Nhân viên nhận</label><input id="ccNhan" class="win-input mt-1" value="Trần Văn Bình" /></div>
+                <div><label class="text-xs font-medium">Quỹ đầu ca</label><input id="ccQuy" type="number" class="win-input mt-1" value="500000" /></div>
+                <div><label class="text-xs font-medium">Thu tiền mặt</label><input id="ccThu" type="number" class="win-input mt-1" value="1500000" /></div>
+                <div><label class="text-xs font-medium">Chi tại quầy</label><input id="ccChi" type="number" class="win-input mt-1" value="200000" /></div>
+                <div><label class="text-xs font-medium">Tiền mặt thực tế</label><input id="ccThuc" type="number" class="win-input mt-1" value="1800000" /></div>
+                <div id="ccCalc" class="text-xs font-bold text-emerald-700">Lý thuyết: 1.800.000đ | Chênh lệch: 0đ</div>
+                <button id="ccSave" class="w-full py-2.5 rounded text-white font-semibold text-sm cursor-pointer" style="background:#1E40AF">Lưu phiếu chốt ca</button>
+              </div>
+              <div class="md:col-span-8 bg-slate-100 p-3 flex flex-col gap-2.5">
+                <div class="flex flex-wrap items-center gap-1.5 bg-white p-2 rounded border border-slate-200">
+                  <button id="ccExport" class="win-btn">Xuất Excel chốt ca</button>
+                  <button id="ccReload" class="win-btn">Tải lại</button>
+                  <button id="ccImport" class="win-btn">Nạp Excel</button>
+                </div>
+                <div class="dgv-wrap flex-1">
+                  <table class="dgv">
+                    <thead><tr><th>MaChotCa</th><th>NgayChot</th><th>MaCa</th><th>MaNVGiao</th><th>TenNVNhan</th><th>QuyDauCa</th><th>ThuTienMat</th><th>ChiTaiQuay</th><th>TienMatLyThuyet</th><th>TienMatThucTe</th><th>ChenhLech</th><th>GhiChuChenhLech</th></tr></thead>
+                    <tbody>${ccHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function bindNhapKhoChotCa(initialTab) {
+      document.querySelectorAll('.win-tab[data-tab]').forEach(t => {
+        t.addEventListener('click', () => navigate(t.dataset.tab === '0' ? 'nhapkho' : 'chotca'));
+      });
+      if (initialTab === 0) {
+        document.getElementById('pnSave')?.addEventListener('click', () => {
+          const maPN = document.getElementById('pnMa').value.trim();
+          const maSP = document.getElementById('pnSP').value;
+          const sl = Number(document.getElementById('pnSL').value || 0);
+          const gia = Number(document.getElementById('pnGia').value || 0);
+          const sp = state.spRows.find(x => x.MaSP === maSP);
+          if (sp) { sp.SoLuongTon += sl; sp.GiaNhap = gia; }
+          state.pnRows.unshift({
+            MaPN: maPN, NgayNhap: '21/12/2026', TenNCC: 'Công ty điện tử ABC',
+            TongTienNhap: sl * gia, DaThanhToan: sl * gia, ConNo: 0, GhiChu: 'Nhập kho WinForms'
+          });
+          renderFrame();
+          toast(`Đã lưu ${maPN} và cộng +${sl} tồn kho ${maSP}.`, 'ok');
+        });
+        document.getElementById('pnImport')?.addEventListener('click', () => openExcelModal('PhieuNhap_Mau_TH4.xlsx'));
+        document.getElementById('pnExport')?.addEventListener('click', () => toast('Đã xuất PhieuNhap_Mau_TH4.xlsx.', 'ok'));
+        document.getElementById('pnReload')?.addEventListener('click', () => { renderFrame(); toast('Đã tải lại phiếu nhập.', 'info'); });
+      } else {
+        const recalc = () => {
+          const quy = Number(document.getElementById('ccQuy')?.value || 0);
+          const thu = Number(document.getElementById('ccThu')?.value || 0);
+          const chi = Number(document.getElementById('ccChi')?.value || 0);
+          const thuc = Number(document.getElementById('ccThuc')?.value || 0);
+          const ly = quy + thu - chi;
+          const lech = thuc - ly;
+          const el = document.getElementById('ccCalc');
+          if (el) {
+            el.textContent = `Lý thuyết: ${fmtVnd(ly)} | Chênh lệch: ${fmtVnd(lech)}`;
+            el.className = `text-xs font-bold ${lech === 0 ? 'text-emerald-700' : 'text-rose-700'}`;
+          }
+          return { ly, lech, quy, thu, chi, thuc };
+        };
+        ['ccQuy', 'ccThu', 'ccChi', 'ccThuc'].forEach(id => document.getElementById(id)?.addEventListener('input', recalc));
+        document.getElementById('ccSave')?.addEventListener('click', () => {
+          const { ly, lech, quy, thu, chi, thuc } = recalc();
+          state.ccRows.unshift({
+            MaChotCa: document.getElementById('ccMa').value.trim(),
+            NgayChot: '21/12/2026',
+            MaCa: document.getElementById('ccCa').value.split(' - ')[0],
+            MaNVGiao: 'NV001',
+            TenNVNhan: document.getElementById('ccNhan').value.trim(),
+            QuyDauCa: quy, ThuTienMat: thu, ChiTaiQuay: chi,
+            TienMatLyThuyet: ly, TienMatThucTe: thuc, ChenhLech: lech,
+            GhiChuChenhLech: lech === 0 ? 'Khớp tiền' : (lech > 0 ? 'Thừa tiền' : 'Thiếu tiền')
+          });
+          renderFrame();
+          toast('Đã lưu phiếu chốt ca.', 'ok');
+        });
+        document.getElementById('ccExport')?.addEventListener('click', () => toast('Đã xuất PhieuChotCa_Mau_TH4.xlsx.', 'ok'));
+        document.getElementById('ccImport')?.addEventListener('click', () => openExcelModal('PhieuChotCa_Mau_TH4.xlsx'));
+        document.getElementById('ccReload')?.addEventListener('click', () => { renderFrame(); toast('Đã tải lại phiếu chốt ca.', 'info'); });
+      }
+    }
+
+    // =========================================================================
+    // 4. Excel Template Modal & Global Controls
+    // =========================================================================
+    let modalCurrentFile = 'PhanCa_ChamCong_Mau_TH4.xlsx';
+
+    function openExcelModal(fileName) {
+      modalCurrentFile = EXCEL_SAMPLES[fileName] ? fileName : 'PhanCa_ChamCong_Mau_TH4.xlsx';
+      const tpl = EXCEL_SAMPLES[modalCurrentFile];
+      document.getElementById('modalExcelTitle').textContent = modalCurrentFile;
+      document.getElementById('modalExcelSub').textContent = 'Sheet 1 • ClosedXML FileStream(FileShare.ReadWrite)';
+      document.getElementById('modalExcelHint').textContent = `${tpl.headers.length} cột • ${tpl.rows.length} dòng mẫu`;
+
+      const tbl = document.getElementById('modalExcelTable');
+      tbl.innerHTML = `
+        <thead>
+          <tr class="bg-slate-800 text-slate-200">${tpl.headers.map(h => `<th class="px-3 py-2 border border-slate-700 font-mono">${h}</th>`).join('')}</tr>
+        </thead>
+        <tbody>
+          ${tpl.rows.map(r => `<tr class="bg-slate-900/60 text-slate-100">${r.map(c => `<td class="px-3 py-2 border border-slate-800">${c}</td>`).join('')}</tr>`).join('')}
+        </tbody>
+      `;
+      document.getElementById('excelModal').classList.remove('hidden');
+    }
+
+    function closeExcelModal() {
+      document.getElementById('excelModal').classList.add('hidden');
+    }
+
+    document.getElementById('btnOpenExcelModal').addEventListener('click', () => {
+      const meta = FRAMES.find(f => f.id === state.activeFrame);
+      openExcelModal(meta.excelFile);
+    });
+    document.getElementById('btnCloseExcelModal').addEventListener('click', closeExcelModal);
+    document.getElementById('btnSimulateImport').addEventListener('click', () => {
+      if (modalCurrentFile.startsWith('PhanCa')) {
+        state.phancaRows.unshift({ NgayLamViec: '21/12/2026', MaCa: 'CA1', MaNV: 'NV01', HoTen: 'Bùi Văn Hậu', GioVao: '21/12/2026 07:30', GioRa: '21/12/2026 17:00', NguonNhap: 'Excel', TrangThai: 'Hợp lệ', Loi: '' });
+        navigate('phanca');
+      } else if (modalCurrentFile.startsWith('DangKy')) {
+        state.dangkyRows.unshift({ MaDangKy: 99, MaNV: 'NV01', HoTen: 'Bùi Văn Hậu', NgayDangKy: '21/12/2026', MaCa: 'CA1', GioBatDau: '17:30:00', GioKetThuc: '20:30:00', HeSoTangCa: '1,50', LyDo: 'Import Excel', TrangThai: 'Chờ duyệt' });
+        navigate('dangky');
+      } else if (modalCurrentFile.startsWith('SanPham')) {
+        state.spRows.unshift({ MaSP: 'SP005', TenSP: 'Đèn livestream 26cm', TenDM: 'Phụ kiện', DonViTinh: 'Cái', GiaNhap: 120000, GiaBan: 220000, SoLuongTon: 6, DinhMucToiThieu: 10, MaDM: 'DM002' });
+        navigate('sanpham');
+      } else if (modalCurrentFile.startsWith('DonHang')) {
+        state.dhRows.unshift({ MaDH: 'DH12211299', NgayLap: '21/12/2026', KenhBan: 'TikTok Shop', MaNV: 'NV001', MaKH: 'KH001', TenKH: 'Phạm Văn Nam', TongTienHang: 250000, TongThanhToan: 250000, HinhThucTT: 'COD', TrangThai: 'Chờ xác nhận' });
+        state.ctdhMap['DH12211299'] = [{ MaDH: 'DH12211299', MaSP: 'SP001', TenSP: 'Tai nghe Bluetooth', SoLuong: 1, DonGiaBan: 250000, ThanhTien: 250000 }];
+        navigate('donhang');
+      } else if (modalCurrentFile.startsWith('PhieuNhap')) {
+        state.pnRows.unshift({ MaPN: 'PN12211299', NgayNhap: '21/12/2026', TenNCC: 'Công ty điện tử ABC', TongTienNhap: 1500000, DaThanhToan: 1500000, ConNo: 0, GhiChu: 'Nhập từ Excel' });
+        navigate('nhapkho');
+      } else if (modalCurrentFile.startsWith('PhieuChotCa')) {
+        state.ccRows.unshift({ MaChotCa: 'CC12211299', NgayChot: '21/12/2026', MaCa: 'CA01', MaNVGiao: 'NV001', TenNVNhan: 'Trần Văn Bình', QuyDauCa: 500000, ThuTienMat: 1500000, ChiTaiQuay: 200000, TienMatLyThuyet: 1800000, TienMatThucTe: 1800000, ChenhLech: 0, GhiChuChenhLech: 'Khớp tiền' });
+        navigate('chotca');
+      }
+      closeExcelModal();
+      toast(`Đã nạp & thêm dữ liệu từ ${modalCurrentFile}.`, 'ok');
+    });
+
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeExcelModal(); });
+
+    // Zoom & Panels
+    const applyZoom = () => {
+      document.getElementById('zoomStage').style.transform = `scale(${state.zoom / 100})`;
+      document.getElementById('zoomLabel').textContent = `${state.zoom}%`;
+    };
+    document.getElementById('btnZoomIn').addEventListener('click', () => { state.zoom = Math.min(130, state.zoom + 10); applyZoom(); });
+    document.getElementById('btnZoomOut').addEventListener('click', () => { state.zoom = Math.max(70, state.zoom - 10); applyZoom(); });
+    document.getElementById('btnZoomReset').addEventListener('click', () => { state.zoom = 100; applyZoom(); });
+    document.getElementById('btnBackToMenu').addEventListener('click', () => navigate('menu'));
+    document.getElementById('btnToggleFlow').addEventListener('click', (e) => {
+      state.showFlow = !state.showFlow;
+      document.getElementById('flowMapSection').classList.toggle('hidden', !state.showFlow);
+      e.target.textContent = `Flow Map: ${state.showFlow ? 'ON' : 'OFF'}`;
+    });
+    document.getElementById('btnToggleInspector').addEventListener('click', () => {
+      state.showInspector = !state.showInspector;
+      document.getElementById('inspectorPanel').classList.toggle('hidden', !state.showInspector);
+    });
+
+    // Init
+    renderChrome();
+    renderFrame();
+  </script>
+</body>
+</html>
