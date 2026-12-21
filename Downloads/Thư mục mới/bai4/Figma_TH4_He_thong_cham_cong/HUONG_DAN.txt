@@ -1,0 +1,14 @@
+THIẾT KẾ FIGMA - HỆ THỐNG CHẤM CÔNG TH4
+
+Gồm 3 màn hình SVG có thể chỉnh sửa:
+1. 01_Menu_chinh.svg
+2. 02_Phan_ca_cham_cong.svg
+3. 03_Dang_ky_gio_lam.svg
+
+Cách đưa vào Figma:
+- Mở Figma và tạo một Design file mới.
+- Kéo thả từng file SVG vào canvas (hoặc dùng File > Place image).
+- Mỗi SVG là một màn hình vector; có thể Ungroup và chỉnh sửa các thành phần.
+- Có thể đặt 3 màn hình cạnh nhau để trình bày luồng giao diện.
+
+Thiết kế được dựng lại theo 3 ảnh tham khảo: menu chính, phân ca/chấm công, đăng ký giờ làm.

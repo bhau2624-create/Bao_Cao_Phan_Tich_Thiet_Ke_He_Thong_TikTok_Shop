@@ -1,0 +1,4 @@
+C:\Users\buivanhau\source\repos\Bai10\Bai10\obj\Debug\net10.0\Bai10.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\buivanhau\source\repos\Bai10\Bai10\obj\Debug\net10.0\Bai10.AssemblyInfoInputs.cache
+C:\Users\buivanhau\source\repos\Bai10\Bai10\obj\Debug\net10.0\Bai10.AssemblyInfo.cs
+C:\Users\buivanhau\source\repos\Bai10\Bai10\obj\Debug\net10.0\Bai10.csproj.CoreCompileInputs.cache

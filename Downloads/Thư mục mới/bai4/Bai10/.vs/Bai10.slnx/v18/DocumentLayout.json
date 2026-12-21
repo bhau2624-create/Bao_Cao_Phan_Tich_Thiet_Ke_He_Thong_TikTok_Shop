@@ -1,0 +1,246 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|c:\\users\\buivanhau\\source\\repos\\bai10\\bai10\\forms\\frmmenuchinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|solutionrelative:bai10\\forms\\frmmenuchinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|c:\\users\\buivanhau\\source\\repos\\bai10\\bai10\\forms\\frmnhapkhochotca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|solutionrelative:bai10\\forms\\frmnhapkhochotca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|c:\\users\\buivanhau\\source\\repos\\bai10\\bai10\\forms\\frmphancachamcong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|solutionrelative:bai10\\forms\\frmphancachamcong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|c:\\users\\buivanhau\\source\\repos\\bai10\\bai10\\models\\phancachamcong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|solutionrelative:bai10\\models\\phancachamcong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|c:\\users\\buivanhau\\source\\repos\\bai10\\bai10\\forms\\frmsanphamdonhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|solutionrelative:bai10\\forms\\frmsanphamdonhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|c:\\users\\buivanhau\\source\\repos\\bai10\\bai10\\models\\phieuchotca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|solutionrelative:bai10\\models\\phieuchotca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|c:\\users\\buivanhau\\source\\repos\\bai10\\bai10\\models\\phieunhap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|solutionrelative:bai10\\models\\phieunhap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|c:\\users\\buivanhau\\source\\repos\\bai10\\bai10\\models\\donhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|solutionrelative:bai10\\models\\donhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|c:\\users\\buivanhau\\source\\repos\\bai10\\bai10\\models\\khachhangnhacungcap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|solutionrelative:bai10\\models\\khachhangnhacungcap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|c:\\users\\buivanhau\\source\\repos\\bai10\\bai10\\models\\nhanviencalam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|solutionrelative:bai10\\models\\nhanviencalam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|c:\\users\\buivanhau\\source\\repos\\bai10\\bai10\\models\\danhmucsanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|solutionrelative:bai10\\models\\danhmucsanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|c:\\users\\buivanhau\\source\\repos\\bai10\\bai10\\bai10.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{CF7525F0-A481-C2C2-F751-7851F91B7949}|Bai10\\Bai10.csproj|solutionrelative:bai10\\bai10.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Bai10",
+              "DocumentMoniker": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Bai10.csproj",
+              "RelativeDocumentMoniker": "Bai10\\Bai10.csproj",
+              "ToolTip": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Bai10.csproj",
+              "RelativeToolTip": "Bai10\\Bai10.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-20T16:48:21.457Z",
+              "IsPinned": true,
+              "OwnerCaption": "Bai10"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FrmMenuChinh.cs",
+              "DocumentMoniker": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Forms\\FrmMenuChinh.cs",
+              "RelativeDocumentMoniker": "Bai10\\Forms\\FrmMenuChinh.cs",
+              "ToolTip": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Forms\\FrmMenuChinh.cs",
+              "RelativeToolTip": "Bai10\\Forms\\FrmMenuChinh.cs",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAmwHUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T02:46:36.781Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "NhanVienCaLam.cs",
+              "DocumentMoniker": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Models\\NhanVienCaLam.cs",
+              "RelativeDocumentMoniker": "Bai10\\Models\\NhanVienCaLam.cs",
+              "ToolTip": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Models\\NhanVienCaLam.cs",
+              "RelativeToolTip": "Bai10\\Models\\NhanVienCaLam.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAA1wBMAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T02:42:08.563Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "PhieuChotCa.cs",
+              "DocumentMoniker": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Models\\PhieuChotCa.cs",
+              "RelativeDocumentMoniker": "Bai10\\Models\\PhieuChotCa.cs",
+              "ToolTip": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Models\\PhieuChotCa.cs",
+              "RelativeToolTip": "Bai10\\Models\\PhieuChotCa.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T02:40:57.558Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PhieuNhap.cs",
+              "DocumentMoniker": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Models\\PhieuNhap.cs",
+              "RelativeDocumentMoniker": "Bai10\\Models\\PhieuNhap.cs",
+              "ToolTip": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Models\\PhieuNhap.cs",
+              "RelativeToolTip": "Bai10\\Models\\PhieuNhap.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAIwB0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T02:40:20.985Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DonHang.cs",
+              "DocumentMoniker": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Models\\DonHang.cs",
+              "RelativeDocumentMoniker": "Bai10\\Models\\DonHang.cs",
+              "ToolTip": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Models\\DonHang.cs",
+              "RelativeToolTip": "Bai10\\Models\\DonHang.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAADwvyEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T02:39:54.397Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "KhachHangNhaCungCap.cs",
+              "DocumentMoniker": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Models\\KhachHangNhaCungCap.cs",
+              "RelativeDocumentMoniker": "Bai10\\Models\\KhachHangNhaCungCap.cs",
+              "ToolTip": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Models\\KhachHangNhaCungCap.cs",
+              "RelativeToolTip": "Bai10\\Models\\KhachHangNhaCungCap.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T02:39:25.001Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "DanhMucSanPham.cs",
+              "DocumentMoniker": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Models\\DanhMucSanPham.cs",
+              "RelativeDocumentMoniker": "Bai10\\Models\\DanhMucSanPham.cs",
+              "ToolTip": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Models\\DanhMucSanPham.cs",
+              "RelativeToolTip": "Bai10\\Models\\DanhMucSanPham.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAowBsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T02:38:54.57Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FrmNhapKhoChotCa.cs",
+              "DocumentMoniker": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Forms\\FrmNhapKhoChotCa.cs",
+              "RelativeDocumentMoniker": "Bai10\\Forms\\FrmNhapKhoChotCa.cs",
+              "ToolTip": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Forms\\FrmNhapKhoChotCa.cs",
+              "RelativeToolTip": "Bai10\\Forms\\FrmNhapKhoChotCa.cs",
+              "ViewState": "AgIAACwBAAAAAAAAAAAIwFMBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T02:36:51.567Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "FrmSanPhamDonHang.cs",
+              "DocumentMoniker": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Forms\\FrmSanPhamDonHang.cs",
+              "RelativeDocumentMoniker": "Bai10\\Forms\\FrmSanPhamDonHang.cs",
+              "ToolTip": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Forms\\FrmSanPhamDonHang.cs",
+              "RelativeToolTip": "Bai10\\Forms\\FrmSanPhamDonHang.cs",
+              "ViewState": "AgIAAJEBAAAAAAAAAAAowJMBAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T02:36:02.225Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PhanCaChamCong.cs",
+              "DocumentMoniker": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Models\\PhanCaChamCong.cs",
+              "RelativeDocumentMoniker": "Bai10\\Models\\PhanCaChamCong.cs",
+              "ToolTip": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Models\\PhanCaChamCong.cs",
+              "RelativeToolTip": "Bai10\\Models\\PhanCaChamCong.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T19:44:06.193Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FrmPhanCaChamCong.cs",
+              "DocumentMoniker": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Forms\\FrmPhanCaChamCong.cs",
+              "RelativeDocumentMoniker": "Bai10\\Forms\\FrmPhanCaChamCong.cs",
+              "ToolTip": "C:\\Users\\buivanhau\\source\\repos\\Bai10\\Bai10\\Forms\\FrmPhanCaChamCong.cs",
+              "RelativeToolTip": "Bai10\\Forms\\FrmPhanCaChamCong.cs",
+              "ViewState": "AgIAAC4DAAAAAAAAAAAAAOICAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T16:33:26.126Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        },
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{004be353-6879-467c-9d1e-9ac23cdf6d49}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
